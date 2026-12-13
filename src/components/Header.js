@@ -1,42 +1,36 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import Icon from "./Icon";
 
-const Header = () => {
-  const scroll = (id) => {
-    const section = document.querySelector(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  };
+const links = [{ label: "Work", id: "work" }, { label: "Experience", id: "experience" }, { label: "Contact", id: "contact" }];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+    }, { rootMargin: "-15% 0px -55% 0px" });
+    document.querySelectorAll("main > section[id]").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    <div className="bg-gray-900 sticky top-0 z-40">
-      <div className="mx-auto xs:px-6 sm:px-10 text-gray-100 h-16 flex justify-between xs:justify-center items-center">
-        <div
-          onClick={() => scroll("#home")}
-          className="logo cursor-pointer font-bold font-chivo-mono tracking-widest text-3xl"
-        >
-          NCUTI.X
-        </div>
-        <div class="hidden sm:flex gap-10 h-full items-center">
-          {["Experience", "Work"].map((item) => (
-            <div
-              class="hover:border-b-2 hover:bg-gray-950 h-full flex px-3 items-center cursor-pointer"
-              key={item}
-              onClick={() => scroll(`#${item.toLowerCase()}`)}
-            >
-              {item}
-            </div>
-          ))}
-          <div
-            onClick={() => scroll(`#contact`)}
-            class="hover:border-b-2 bg-green-600 px-3 h-full flex items-center cursor-pointer"
-          >
-            Contact
-          </div>
-        </div>
+    <header className="site-header">
+      <div className="container header-inner">
+        <a className="wordmark" href="#home" aria-label="Xavier Ncuti, home" onClick={() => setOpen(false)}>ncuti<span className="wordmark-dot">.</span><span className="wordmark-x">x</span></a>
+        <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-nav" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}><span /><span /></button>
+        <nav id="primary-nav" className={`primary-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
+          {links.map(({ label, id }) => <a href={`#${id}`} className={active === id ? "active" : ""} aria-current={active === id ? "location" : undefined} key={id} onClick={() => setOpen(false)}>{label}</a>)}
+        </nav>
+        <a className="header-cta" href="#contact">Let’s talk <Icon size={16} /></a>
       </div>
-    </div>
+    </header>
   );
-};
-
-export default Header;
+}

@@ -1,204 +1,87 @@
-import React from "react";
-import { useForm } from "react-hook-form";
-import swal from "sweetalert";
-import emailjs from "emailjs-com";
-import { init } from "emailjs-com";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
+import { useRef, useState } from "react";
+import Icon from "./Icon";
+import { contactEmail } from "../services/data";
+import { sendContactMessage } from "../services/contact";
 
-const schema = yup
-  .object({
-    name: yup.string().required("Name is required"),
-    message: yup.string().required("Message is required"),
-    email: yup.string().email().required(),
-  })
-  .required();
+const initialValues = { name: "", email: "", message: "" };
 
-init(process.env.REACT_APP_EMAIL_USER);
+function validate(values) {
+  const errors = {};
+  if (values.name.length < 2) errors.name = "Please enter your name (at least 2 characters).";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Please enter a valid email address.";
+  if (values.message.length < 10) errors.message = "Tell me a little more (at least 10 characters).";
+  return errors;
+}
 
-const Contact = () => {
-  const [loading, setLoading] = React.useState(false);
+export default function Contact() {
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState({ type: "idle", message: "" });
+  const submitting = useRef(false);
+  const loading = status.type === "sending";
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm({
-    resolver: yupResolver(schema),
-  });
+  const onChange = (event) => {
+    const { name, value } = event.target;
+    setValues(previous => ({ ...previous, [name]: value }));
+    setErrors(previous => ({ ...previous, [name]: undefined }));
+    if (status.type !== "sending") setStatus({ type: "idle", message: "" });
+  };
 
-  const onSubmit = (data) => {
-    const SERVICE_ID = process.env.REACT_APP_EMAIL_SERVICE_ID;
-    const TEMPLATE_ID = process.env.REACT_APP_EMAIL_TEMPLATE_ID;
-    setLoading(true);
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    if (submitting.current) return;
+    const form = event.currentTarget;
+    if (form.elements.namedItem("_honey").value) return;
+    const cleaned = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value.trim()]));
+    const nextErrors = validate(cleaned);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) {
+      form.elements.namedItem(Object.keys(nextErrors)[0]).focus();
+      return;
+    }
+    submitting.current = true;
+    setStatus({ type: "sending", message: "Sending your message…" });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      emailjs.send(SERVICE_ID, TEMPLATE_ID, data).then(
-        (result) => {
-          setLoading(false);
-          swal({
-            title: "Message has been sent!",
-            text: "Thank you for your message, I will get back to you shortly!",
-            icon: "success",
-            button: "Okay",
-          });
-          reset();
-        },
-        (error) => {
-          setLoading(false);
-          swal({
-            title: "Errror",
-            text: "Error occured while sending email, please try again",
-            icon: "error",
-            button: "Okay",
-          });
-        }
-      );
+      await sendContactMessage(cleaned, controller.signal);
+      setStatus({ type: "success", message: "Message submitted. Thanks for reaching out — I look forward to talking!" });
+      setValues(initialValues);
     } catch (error) {
-      setLoading(false);
-      swal({
-        title: "Errror",
-        text: "Error occured while sending email, please try again",
-        icon: "error",
-        button: "Okay",
-      });
+      const message = error.name === "AbortError"
+        ? "This is taking longer than expected. I couldn’t confirm delivery. Please email me directly."
+        : "I couldn’t send your message. Your draft is still here — please try again or email me directly.";
+      setStatus({ type: "error", message });
+    } finally {
+      clearTimeout(timeout);
+      submitting.current = false;
     }
   };
 
-  const contacts = [
-    {
-      icon: "fa-solid fa-phone",
-      label: "Phone",
-      link: "tel:+250727787640",
-      value: "+250 727 787 640",
-    },
-    {
-      icon: "fa-solid fa-envelope",
-      label: "Email",
-      link: "mailto:ncuti60@gmail.com",
-      value: "ncuti60@gmail.com",
-    },
-    {
-      icon: "fa-solid fa-location-dot",
-      label: "Address",
-      link: "https://goo.gl/maps/5r2e5eSgPmvfGZiJA",
-      value: "KG 10 Ave, Kigali, Rwanda",
-    },
-  ];
-
   return (
-    <div
-      id="contact"
-      className="text-gray-100 bg-gray-950 sm:px-10 xs:px-5 min-h-[80vh] flex items-center flex-col py-10"
-    >
-      <div className="grid md:grid-cols-2 xs:w-full w-[75%] mx-auto">
-        <div className="pb-8">
-          <div className="text-4xl xs:text-3xl font-semibold">
-            Let's talk business
-          </div>
-          <div className="w-[80%] xs:w-full text-gray-400 my-4">
-            Now that you know a lot about me, let me know if you are interested
-            to work with me.
-          </div>
-
-          {contacts.map((item) => (
-            <div className="flex mt-8">
-              <div className="border-2 border-gray-400 w-12 h-12 flex items-center justify-center text-gray-400">
-                <i className={item.icon}></i>
-              </div>
-              <div className="ml-5 text-gray-300">
-                <div className="">{item.label}</div>
-                <a href={item.link}>{item.value}</a>
-              </div>
-            </div>
-          ))}
-
-          <div className="flex mt-8">
-            <a
-              href="https://www.linkedin.com/in/xavier-ncuti-979284197/"
-              className="mr-8"
-            >
-              <div className="border-2 border-blue-600 hover:text-blue-600 w-12 h-12 flex items-center justify-center text-gray-400">
-                <i className="fa-brands fa-linkedin-in"></i>
-              </div>
-            </a>
-            <a href="https://twitter.com/ncutixavier" className="mr-8">
-              <div className="border-2 border-blue-400 hover:text-blue-400 w-12 h-12 flex items-center justify-center text-gray-400">
-                <i className="fa-brands fa-twitter"></i>
-              </div>
-            </a>
-            <a href="https://www.instagram.com/ncutixavier/" className="mr-8">
-              <div className="border-2 border-purple-500 hover:text-purple-500 w-12 h-12 flex items-center justify-center text-gray-400">
-                <i className="fa-brands fa-instagram"></i>
-              </div>
-            </a>
-            <a href="https://github.com/ncutixavier">
-              <div className="border-2 border-gray-400 hover:text-gray-300 w-12 h-12 flex items-center justify-center text-gray-400">
-                <i className="fa-brands fa-github"></i>
-              </div>
-            </a>
-          </div>
-          <div className="my-8 text-gray-400">
-            © {new Date().getFullYear()} ncutixavier
-          </div>
+    <section id="contact" className="section contact-section" aria-labelledby="contact-title">
+      <div className="container contact-grid">
+        <div className="contact-copy">
+          <p className="eyebrow section-kicker"><span>03 /</span> YOUR NEXT IDEA STARTS HERE</p>
+          <h2 id="contact-title">Have something<br />in <span className="serif-word accent">mind?</span><span className="contact-star" aria-hidden="true">✳</span></h2>
+          <p>A new product, an interesting challenge, or just a hello. I’d love to hear what you’re thinking.</p>
+          <a className="contact-email" href={`mailto:${contactEmail}`}>{contactEmail}<Icon size={23} /></a>
+          <div className="contact-meta"><a href="tel:+250727787640">+250 727 787 640 <Icon size={14} /></a><span><Icon name="pin" size={15} /> Kigali, Rwanda</span></div>
+          <div className="contact-note"><span className="status-dot" /> Good things start with a conversation.</div>
         </div>
-        <div className="">
-          <div className="h-[100px]">
-            <label for="first_name" className="text-sm font-medium text-white">
-              Name
-            </label>
-            <input
-              type="text"
-              className={`${
-                errors.name?.message ? "border-red-500" : ""
-              } border-4 bg-gray-50 text-gray-900 resize-none text-sm outline-none w-full p-3 mt-3`}
-              placeholder="Enter your name"
-              {...register("name")}
-            />
-          </div>
-          <div className="h-[100px]">
-            <label for="first_name" className="text-sm font-medium text-white">
-              Email
-            </label>
-            <input
-              type="email"
-              className={`${
-                errors.email?.message ? "border-red-500" : ""
-              } border-4 bg-gray-50 text-gray-900 text-sm outline-none w-full p-3 mt-3`}
-              placeholder="Enter your email"
-              {...register("email")}
-            />
-          </div>
-          <div className="h-[170px]">
-            <label for="first_name" className="text-sm font-medium text-white">
-              Message
-            </label>
-            <textarea
-              rows="4"
-              type="text"
-              className={`${
-                errors.message?.message ? "border-red-500" : ""
-              } border-4 bg-gray-50 text-gray-900 resize-none text-sm outline-none w-full p-3 mt-3`}
-              placeholder="Enter your message"
-              {...register("message")}
-            ></textarea>
-          </div>
-          {loading ? (
-            <button className="bg-green-700 hover:bg-green-800 w-full py-3">
-              Sending email...
-            </button>
-          ) : (
-            <button
-              className="bg-green-700 hover:bg-green-800 w-full py-3"
-              onClick={handleSubmit(onSubmit)}
-            >
-              Let's get started
-            </button>
-          )}
-        </div>
+        <form className="contact-form" onSubmit={onSubmit} noValidate aria-label="Send Xavier a message" aria-busy={loading}>
+          <div className="form-topline"><span>LET’S MAKE IT HAPPEN</span><Icon name="mail" size={19} /></div>
+          <fieldset disabled={loading}>
+            <div className="field"><label htmlFor="contact-name">Your name <span>*</span></label><input id="contact-name" name="name" type="text" autoComplete="name" placeholder="What should I call you?" value={values.name} onChange={onChange} required minLength={2} maxLength={100} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} />{errors.name && <p className="field-error" id="name-error">{errors.name}</p>}</div>
+            <div className="field"><label htmlFor="contact-email">Email address <span>*</span></label><input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={values.email} onChange={onChange} required maxLength={254} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />{errors.email && <p className="field-error" id="email-error">{errors.email}</p>}</div>
+            <div className="field"><label htmlFor="contact-message">What are you thinking? <span>*</span></label><textarea id="contact-message" name="message" rows={4} placeholder="A little about your idea, project, or question…" value={values.message} onChange={onChange} required minLength={10} maxLength={5000} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} />{errors.message && <p className="field-error" id="message-error">{errors.message}</p>}</div>
+            <div className="honeypot" aria-hidden="true"><label htmlFor="contact-website">Leave this field empty</label><input id="contact-website" name="_honey" type="text" tabIndex={-1} autoComplete="off" /></div>
+            <button className="button button-primary send-button" type="submit" disabled={loading}>{loading ? "Sending message…" : "Send message"}{loading ? <span className="spinner" aria-hidden="true" /> : <Icon name="arrow-up-right" size={19} />}</button>
+          </fieldset>
+          <div className={`form-status ${status.type}`} role="status" aria-live="polite" aria-atomic="true">{status.message}{status.type === "error" && <> <a href={`mailto:${contactEmail}`}>Email {contactEmail} <Icon size={13} /></a></>}</div>
+          <p className="form-footnote">Your details are only used to reply to your message. Sent securely via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a>.</p>
+        </form>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Contact;
+}

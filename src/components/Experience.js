@@ -1,42 +1,13 @@
-import React from "react";
 import { data } from "../services/data";
+import Icon from "./Icon";
 
-const Experience = () => {
+export default function Experience() {
   return (
-    <div id="experience" className="text-gray-100 bg-gray-950 sm:px-10 xs:px-5 pt-10">
-      <div class="uppercase font-semibold text-gray-400">Work Experience</div>
-      <div class="w-[40%] xs:w-full text-4xl xs:text-3xl font-semibold py-5">
-        Companies I have worked for in the past.
+    <section id="experience" className="section experience-section" aria-labelledby="experience-title">
+      <div className="container experience-grid">
+        <div className="experience-intro"><p className="eyebrow section-kicker"><span>02 /</span> THE JOURNEY SO FAR</p><h2 id="experience-title">Good work.<br />Great <span className="serif-word">teams.</span></h2><p>I’ve worked with startups and established teams to build products, solve problems, and help other developers grow.</p><a className="text-link" href="https://www.linkedin.com/in/xavier-ncuti-979284197/" target="_blank" rel="noopener noreferrer">More on LinkedIn <Icon size={17} /></a><div className="expertise"><span className="eyebrow">MY TOOLKIT</span><div className="tags">{["React", "Vue.js", "Flutter", "Node.js", "JavaScript", "Tailwind CSS"].map(skill => <span key={skill}>{skill}</span>)}</div></div></div>
+        <div className="experience-list">{data.experience.map(item => <article className="experience-item" key={item.id}><div className="experience-top"><span className="experience-number">{item.id}</span><div><a href={item.web} target="_blank" rel="noopener noreferrer"><h3>{item.company}</h3><Icon size={19} /></a><p className="experience-role">{item.title}</p></div>{item.period && <span className="experience-period">{item.period}</span>}</div><p className="experience-description">{item.description}</p><div className="experience-skills">{item.skills.join(" / ")}</div></article>)}</div>
       </div>
-      <div class="py-10">
-        <div class="xs:w-full grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {data.experience.map((item, i) => (
-            <div class="xs:w-full mb-5" key={i}>
-              <div class="text-6xl text-gray-300">
-                {i + 1 < 9 ? `0${i + 1}` : `${i + 1}`}
-              </div>
-              <div class="mt-4">
-                <a
-                  href={item.web}
-                  target="_blank"
-                  className="text-green-600 font-chivo-mono"
-                  rel="noreferrer"
-                >
-                  {item.company}
-                </a>
-                , {item.title}
-              </div>
-              <div class="mt-4 text-gray-400">{item.description}</div>
-              <div class="mt-4 text-gray-400">
-                Skills: <span className="text-gray-100">{item.skills}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div class="w-1/2 xs:w-full"></div>
-      </div>
-    </div>
+    </section>
   );
-};
-
-export default Experience;
+}

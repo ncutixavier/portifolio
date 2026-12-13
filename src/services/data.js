@@ -1,196 +1,82 @@
+const image = (name, extension = "png") => `${process.env.PUBLIC_URL || ""}/images/projects/${name}.${extension}`;
+
+export const contactEmail = "ncuti60@gmail.com";
+export const bookingUrl = "https://calendar.app.google/yzi33BthDGyyPPbr8";
+
 export const data = {
   experience: [
     {
-      id: "01",
-      company: "Hova AI",
-      web: "http://hova.ai",
-      title: "Co-Founder & Software Developer",
-      skills: "Flutter, Vue JS & Tailwind CSS",
-      description:
-        "I currently hold roles as both Co-Founder and Software Developer, contributing to various projects.",
+      id: "01", company: "Hova AI", web: "https://hova.ai",
+      title: "Co-Founder & Software Developer", skills: ["Flutter", "Vue.js", "Tailwind CSS"],
+      description: "Building practical software that helps businesses manage their operations and grow. Working across product ideas, web experiences, and mobile applications.",
     },
     {
-      id: "03",
-      company: "Codeland s.r.l",
-      web: "http://codeland.it",
-      title: "Freelance Frontend Developer",
-      skills: "JavaScript, Vue JS & Tailwind CSS",
-      description:
-        "I breeze through frontend development for the company's client projects with ease.",
+      id: "02", company: "Codeland s.r.l", web: "https://codeland.it",
+      title: "Freelance Frontend Developer", skills: ["JavaScript", "Vue.js", "Tailwind CSS"],
+      description: "Turning client requirements into responsive, considered web experiences with a focus on clear interfaces and maintainable code.",
     },
     {
-      id: "02",
-      company: "Andela",
-      web: "http://andela.com",
-      title: "Technical Team Lead",
-      skills: "Leadership, Code Review, React & Node JS",
-      description:
-        "I've been there since 2021, aiding the younger generation in kickstarting their careers in software development.",
-    },
-
-    {
-      id: "04",
-      company: "Bongalo",
-      web: "http://bongalo.com",
-      title: "Frontend & Mobile Developer",
-      skills: "Nuxt JS, Vue JS & Flutter",
-      description:
-        "In the period of 2022-2023, I dedicated my efforts to developing diverse internal tools for Bongalo, including both web and mobile applications.",
+      id: "03", company: "Andela", web: "https://andela.com",
+      title: "Technical Team Lead", skills: ["Leadership", "Code review", "React", "Node.js"],
+      description: "Helping the next generation of developers build their skills through technical guidance, collaboration, and thoughtful code reviews.",
     },
     {
-      id: "05",
-      company: "Hepta Analytics",
-      web: "http://heptanalytics.com",
-      title: "Frontend Developer",
-      skills: "Javascript, Vue JS & Vuetify",
-      description:
-        "Throughout 2021-2022, I contributed to various internal tools at Hepta, including an e-commerce web app.",
+      id: "04", company: "Bongalo", web: "https://bongalo.com", period: "2022 — 2023",
+      title: "Frontend & Mobile Developer", skills: ["Nuxt.js", "Vue.js", "Flutter"],
+      description: "Developed web and mobile applications, along with internal tools, for a platform connecting travelers with places to stay across Africa.",
+    },
+    {
+      id: "05", company: "Hepta Analytics", web: "https://heptanalytics.com", period: "2021 — 2022",
+      title: "Frontend Developer", skills: ["JavaScript", "Vue.js", "Vuetify"],
+      description: "Built internal tools and an e-commerce experience, bringing business workflows and conversational shopping interfaces to the web.",
     },
   ],
   projects: [
     {
-      title: "HovaStore",
-      skills: "Flutter, Dart",
-      link: "http://hova.ai/",
-      image:
-        "https://firebasestorage.googleapis.com/v0/b/portifolio-a24d4.appspot.com/o/portifolio%2Fprojects%2Fhovastore.png?alt=media&token=a59f137c-e742-49eb-be86-1b21c6ec64b3",
-      description:
-        "HOVA AI owns this mobile app designed for SMEs to efficiently oversee and manage their business transactions.",
+      id: "donzela", title: "Donzela", category: "Mobile", label: "CYCLE TRACKING & WELLNESS",
+      skills: ["Flutter", "Dart", "PWA"], link: "https://donzela.web.app/", image: image("donzela", "jpg"),
+      description: "A cycle companion for Android and the web, with cycle tracking, wellbeing check-ins, and resources to help users understand their body.",
     },
     {
-      title: "Bongalo App",
-      skills: "Flutter, Dart",
-      link: "http://bongalo.com/",
-      image:
-        "https://firebasestorage.googleapis.com/v0/b/portifolio-a24d4.appspot.com/o/portifolio%2Fprojects%2Fbongalo.png?alt=media&token=7eb3e0e8-acda-4eb5-9faa-55f47bc3f2ec",
-      description:
-        "Bongalo offers visitors, travelers, and business people across Africa the simplest and most trustworthy housing solution.",
+      id: "hovastore", title: "HovaStore", category: "Mobile", label: "BUSINESS MANAGEMENT",
+      skills: ["Flutter", "Dart"], link: "https://hova.ai/", image: image("hovastore"),
+      description: "A simpler way for small businesses to manage transactions, track inventory, and keep their day-to-day operations moving.",
     },
     {
-      title: "Keza Shop",
-      description:
-        "Hepta Analytics owns an e-commerce web app that integrates a chatbot for engaging interactions with users.",
-      skills: "Vue JS, Vuetify & Vuex",
-      link: "http://shop.keza.ai/",
-      image:
-        "https://firebasestorage.googleapis.com/v0/b/portifolio-a24d4.appspot.com/o/portifolio%2Fprojects%2Fkeza.png?alt=media&token=5d10790b-2722-4537-bc4f-c3fe8098ae37",
+      id: "bongalo", title: "Bongalo App", category: "Mobile", label: "TRAVEL & HOSPITALITY",
+      skills: ["Flutter", "Dart"], link: "https://bongalo.com/", image: image("bongalo"),
+      description: "Helping travelers find a place to feel at home. A mobile booking experience for stays and destinations across Africa.",
     },
     {
-      title: "Leave Management System",
-      description:
-        "A web application designed for potential use by various organizations, facilitating the management of employees' leave and the processing of leave requests.",
-      skills: "React JS, MUI, Redux & Node Js",
-      link: "https://nx-leave-app.netlify.app/",
-      image:
-        "https://firebasestorage.googleapis.com/v0/b/portifolio-a24d4.appspot.com/o/portifolio%2Fprojects%2Fleave.png?alt=media&token=9841428b-4272-46f1-a494-8cbda5e1eb40",
+      id: "keza", title: "Keza Shop", category: "Web", label: "E-COMMERCE",
+      skills: ["Vue.js", "Vuetify", "Vuex"], link: "http://shop.keza.ai/", image: image("keza"),
+      description: "An online shopping experience with an integrated chatbot, making it easier to discover products and get help along the way.",
     },
     {
-      title: "Merchandise Online System",
-      description:
-        "A web application utilized in a factory setting to dynamically oversee and control real-time orders, samples, and production processes.",
-      skills: "React JS, MUI, Redux & Node Js",
-      link: "https://nx-merchandise.netlify.app/",
-      image:
-        "https://firebasestorage.googleapis.com/v0/b/portifolio-a24d4.appspot.com/o/portifolio%2Fprojects%2Fmerchandise.png?alt=media&token=d4ce09c7-739f-49fb-812e-3463f66182dc",
+      id: "leave", title: "Leave Management", category: "Web", label: "WORKPLACE TOOLS",
+      skills: ["React", "Redux", "Node.js"], link: "https://nx-leave-app.netlify.app/", image: image("leave"),
+      description: "Less paperwork, more clarity. A web application for managing employee leave requests and keeping teams in sync.",
     },
-    // {
-    //   date_updated: "2021-12-06T21:08:28.162Z",
-    //   _id: "61ae831dbf6e973438e6d60f",
-    //   title: "Phantom",
-    //   description:
-    //     "Web application to support users for tracking public transport",
-    //   languages: "React, Redux, Node JS & PostgreSQL",
-    //   link: "https://cabal-frontend-staging.herokuapp.com/,https://github.com/atlp-rwanda/cabal-phantom-backend",
-    //   image: "https://cdn-icons-png.flaticon.com/512/1659/1659098.png",
-    //   date_created: "2021-12-06T21:39:41.587Z",
-    //   __v: 0,
-    //   id: "61ae831dbf6e973438e6d60f",
-    // },
-    // {
-    //   date_updated: "2021-12-06T21:08:28.162Z",
-    //   _id: "61ae8266bf6e973438e6d60c",
-    //   title: "Home",
-    //   description:
-    //     "Web application to support users for house renting services",
-    //   languages: "React, Redux, Node JS & PostgreSQL",
-    //   link: "https://home.ncutixavier.xyz/,https://home-backend.onrender.com/api-docs/#/",
-    //   image: "https://cdn-icons-png.flaticon.com/512/1659/1659098.png",
-    //   date_created: "2021-12-06T21:36:38.758Z",
-    //   __v: 0,
-    //   id: "61ae8266bf6e973438e6d60c",
-    // },
     {
-      title: "Expresso API",
-      description:
-        "This is an API with all routing and database logic for an internal tool for a coffee shop called Expresso",
-      skills: "Node JS & SQLite",
-      link: "https://expresso-backend.onrender.com/api-docs/",
-      image:
-        "https://firebasestorage.googleapis.com/v0/b/portifolio-a24d4.appspot.com/o/portifolio%2Fprojects%2Fexpresso.png?alt=media&token=c51a5b2a-52f5-4652-a287-d8874c4bffbf",
+      id: "merchandise", title: "Merchandise Online", category: "Web", label: "OPERATIONS PLATFORM",
+      skills: ["React", "MUI", "Node.js"], link: "https://nx-merchandise.netlify.app/", image: image("merchandise"),
+      description: "Bringing orders, samples, and production into one place so factory teams can follow their work in real time.",
     },
-    // {
-    //   date_updated: "2021-12-06T21:08:28.162Z",
-    //   _id: "61ae7ef9bf6e973438e6d605",
-    //   title: "Jamming",
-    //   description: "Web application that make request on Deezer API",
-    //   languages: "React JS",
-    //   link: "https://jammming-ncuti.netlify.app/",
-    //   image: "https://cdn-icons-png.flaticon.com/512/1659/1659098.png",
-    //   date_created: "2021-12-06T21:22:01.230Z",
-    //   __v: 0,
-    //   id: "61ae7ef9bf6e973438e6d605",
-    // },
     {
-      title: "Amazon Clone",
-      description: "Amazon Landing page clone with React JS",
-      skills: "React JS",
-      link: "https://amazonclon.netlify.app/",
-      image:
-        "https://firebasestorage.googleapis.com/v0/b/portifolio-a24d4.appspot.com/o/portifolio%2Fprojects%2Famazon.png?alt=media&token=df1e2289-b57e-4d2c-94a9-d49704d5afff",
+      id: "expresso", title: "Expresso API", category: "Backend", label: "BACKEND DEVELOPMENT",
+      skills: ["Node.js", "SQLite"], link: "https://expresso-backend.onrender.com/api-docs/", image: image("expresso"),
+      description: "The API behind a coffee shop's internal operations, with the routing and database logic to keep things running.",
     },
-    // {
-    //   date_updated: "2021-12-06T21:08:28.162Z",
-    //   _id: "61ae7c6ebf6e973438e6d5ff",
-    //   title: "Messenger",
-    //   description: "Landing page of company that provide delivery services",
-    //   languages: "HTML, CSS and JavaScript",
-    //   link: "https://nx-messenger.netlify.com/",
-    //   image: "https://cdn-icons-png.flaticon.com/512/1659/1659098.png",
-    //   date_created: "2021-12-06T21:11:10.467Z",
-    //   __v: 0,
-    //   id: "61ae7c6ebf6e973438e6d5ff",
-    // },
-    // {
-    //   date_updated: "2021-12-06T21:08:28.162Z",
-    //   _id: "61ae7c1bbf6e973438e6d5fc",
-    //   title: "Volvelab Website",
-    //   description: "Company website that shows their services and branding",
-    //   languages: "HTML, CSS and JavaScript",
-    //   link: "https://volvelab.netlify.app/",
-    //   image: "https://cdn-icons-png.flaticon.com/512/1659/1659098.png",
-    //   date_created: "2021-12-06T21:09:47.343Z",
-    //   __v: 0,
-    //   id: "61ae7c1bbf6e973438e6d5fc",
-    // },
+    {
+      id: "amazon", title: "Amazon Clone", category: "Web", label: "INTERFACE EXPLORATION",
+      skills: ["React", "JavaScript"], link: "https://amazonclon.netlify.app/", image: image("amazon"),
+      description: "An exploration of familiar e-commerce patterns, recreating the Amazon landing page with reusable React components.",
+    },
   ],
-  contact: [
-    {
-      icon: "fa-solid fa-phone",
-      label: "Phone",
-      link: "tel:+25078357335",
-      value: "+250 783 573 335",
-    },
-    {
-      icon: "fa-solid fa-envelope",
-      label: "Email",
-      link: "mailto:ncuti60@gmail.com",
-      value: "ncuti60@gmail.com",
-    },
-    {
-      icon: "fa-solid fa-location-dot",
-      label: "Address",
-      link: "https://goo.gl/maps/5r2e5eSgPmvfGZiJA",
-      value: "KG 10 Ave, Kigali, Rwanda",
-    },
+  socials: [
+    { label: "GitHub", url: "https://github.com/ncutixavier" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/xavier-ncuti-979284197/" },
+    { label: "X / Twitter", url: "https://x.com/ncutixavier" },
+    { label: "Instagram", url: "https://www.instagram.com/ncutixavier/" },
   ],
 };
